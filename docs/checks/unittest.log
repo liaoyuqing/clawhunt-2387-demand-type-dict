@@ -15,6 +15,8 @@ test_type_codes_unique (test_dictionary.DictionaryDataTest.test_type_codes_uniqu
 test_validate_has_no_errors (test_dictionary.DictionaryDataTest.test_validate_has_no_errors) ... ok
 test_all_types_have_seven_fields (test_dictionary.FieldCoverageTest.test_all_types_have_seven_fields) ... ok
 test_match_priority_distribution (test_dictionary.FieldCoverageTest.test_match_priority_distribution) ... ok
+test_appendix_a_ranges_cover_all_codes (test_dictionary.InlineAppendixTest.test_appendix_a_ranges_cover_all_codes) ... ok
+test_appendix_c_lines_match_data (test_dictionary.InlineAppendixTest.test_appendix_c_lines_match_data) ... ok
 test_bad_capability_code_is_caught (test_dictionary.NegativeGuardTest.test_bad_capability_code_is_caught) ... ok
 test_example_rows_have_capability_name (test_dictionary.RenderTest.test_example_rows_have_capability_name) ... ok
 test_example_rows_match_type_count (test_dictionary.RenderTest.test_example_rows_match_type_count) ... ok
@@ -22,6 +24,6 @@ test_rendered_markdown_exists (test_dictionary.RenderTest.test_rendered_markdown
 test_xlsx_files_exist (test_dictionary.RenderTest.test_xlsx_files_exist) ... ok
 
 ----------------------------------------------------------------------
-Ran 22 tests in 0.006s
+Ran 24 tests in 0.011s
 
 OK

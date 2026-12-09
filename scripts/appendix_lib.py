@@ -101,6 +101,102 @@ def referenced_capability_codes(doc: dict[str, Any]) -> list[str]:
     return sorted({t["capability_code"] for t in doc["demand_types"]})
 
 
+def _code_ranges(codes: list[str]) -> list[str]:
+    """把同一分组内的编码压成区间：SUP-TECH-01/02/03 → SUP-TECH-01…03。"""
+    out: list[str] = []
+    run_start: str | None = None
+    prev_num = None
+    prefix = ""
+    for code in codes:
+        num = int(code.rsplit("-", 1)[1])
+        head = code.rsplit("-", 1)[0]
+        if run_start is not None and head == prefix and num == prev_num + 1:
+            prev_num = num
+            continue
+        if run_start is not None:
+            out.append(run_start + "…" + str(prev_num).zfill(2) if prev_num != int(run_start.rsplit("-", 1)[1]) else run_start)
+        run_start = code
+        prefix = head
+        prev_num = num
+    if run_start is not None:
+        if prev_num != int(run_start.rsplit("-", 1)[1]):
+            out.append(run_start + "…" + str(prev_num).zfill(2))
+        else:
+            out.append(run_start)
+    return out
+
+
+def expand_code_ranges(body: str) -> list[str]:
+    """把 "SUP-TECH-01…06、SUP-MKT-09" 展开成完整编码列表（供测试与核对使用）。"""
+    out: list[str] = []
+    for part in body.split("、"):
+        part = part.strip()
+        if not part:
+            continue
+        if "…" in part:
+            head, tail = part.split("…")
+            base = head.rsplit("-", 1)[0]
+            start = int(head.rsplit("-", 1)[1])
+            end = int(tail)
+            out.extend(base + "-" + str(i).zfill(2) for i in range(start, end + 1))
+        else:
+            out.append(part)
+    return out
+
+
+def appendix_a_range_lines(cap: dict[str, Any]) -> list[str]:
+    """附录 A 压缩版：每个能力分组一行，只给分组名、条数与编码区间，合计 14 组 72 个。"""
+    out: list[str] = []
+    for sec in capability_sections(cap):
+        codes = [i["code"] for i in sec["items"]]
+        out.append(sec["code"] + " " + sec["name"] + " " + str(len(codes)) + " 个：" + "、".join(_code_ranges(codes)))
+    return out
+
+
+def appendix_c_lines(doc: dict[str, Any]) -> list[str]:
+    """附录 C：57 个需求类型全量清单，一行一个类型，字段顺序固定。
+
+    形如 DEM-LEAD 客户线索获取｜DM-CUST 找客户｜定义｜虚构样例｜SUP-MKT-02｜P2。
+    """
+    names = {g["code"]: g["name"] for g in doc["groups"]}
+    out: list[str] = []
+    for t in doc["demand_types"]:
+        group = t["group"] + " " + names.get(t["group"], "")
+        out.append("｜".join([
+            t["code"] + " " + t["name"],
+            group,
+            t["definition"],
+            t["example"],
+            t["capability_code"],
+            "P" + str(t["match_priority"]),
+        ]))
+    return out
+
+
+def appendix_c_markdown(doc: dict[str, Any]) -> str:
+    """附录 C 的 Markdown 文件版：表格形态，便于在仓库内浏览。"""
+    names = {g["code"]: g["name"] for g in doc["groups"]}
+    rows = [{
+        "类型编码": t["code"],
+        "类型名称": t["name"],
+        "所属分组": t["group"] + " " + names.get(t["group"], ""),
+        "定义": t["definition"],
+        "典型描述样例": t["example"],
+        "能力编码": t["capability_code"],
+        "优先级": "P" + str(t["match_priority"]),
+    } for t in doc["demand_types"]]
+    lines = [
+        "# 附录 C · 57 个需求类型全量清单",
+        "",
+        "本附录由 scripts/dump_appendix.py 从 data/demand_types.json 现算生成（--emit-inline 同源）。",
+        "共 " + str(len(rows)) + " 个类型、" + str(len(doc["groups"])) + " 个分组；本表即字典正文，可直接逐条核对 AC1/AC2 与匹配优先级。",
+        "",
+        md_table(["类型编码", "类型名称", "所属分组", "定义", "典型描述样例", "能力编码", "优先级"], rows),
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def md_table(headers: list[str], rows: list[dict[str, Any]]) -> str:
     out = ["| " + " | ".join(headers) + " |", "| " + " | ".join("---" for _ in headers) + " |"]
     for row in rows:

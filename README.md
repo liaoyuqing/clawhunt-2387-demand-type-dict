@@ -18,6 +18,7 @@
 | 需求×能力对接映射（csv） | exports/demand-capability-crosswalk.csv | 同上，机器可读 |
 | 附录 A：能力编码清单 | docs/appendix-a-capability-codes.md | S1-DD-019 的 72 个能力编码（编码/名称/分组），由脚本生成 |
 | 附录 B：类型到编码映射 | docs/appendix-b-capability-mapping.md | 57 个需求类型各自的 capability_code，含去重后的 50 个编码 |
+| 附录 C：类型全量清单 | docs/appendix-c-demand-types.md | 57 个类型 × 7 字段的表格版，与交付正文附录 C 同源 |
 | 数据源（单一事实源） | data/demand_types.json | 字典与样例均由它渲染 |
 
 ## 规模
@@ -40,10 +41,10 @@
 data/demand_types.json          需求类型字典数据（唯一事实源）
 data/capability_ref.json        S1-DD-019 能力供给编码参照快照（只读，对接用）
 scripts/dictionary_lib.py       载入/校验/样例构建/导出 xlsx
-scripts/appendix_lib.py         附录 A/B 的生成逻辑（编码清单与类型映射）
+scripts/appendix_lib.py         附录 A/B/C 的生成逻辑（编码清单、类型映射、正文内联清单）
 scripts/render_dictionary.py    渲染 Markdown / xlsx / csv
 scripts/validate_dictionary.py  逐条核对 AC，打印 PASS/FAIL 并按退出码返回
-scripts/dump_appendix.py        一键生成附录 A/B（表格版落盘、紧凑版打印）
+scripts/dump_appendix.py        一键生成附录 A/B/C（表格版落盘；--emit-inline 打印正文内联版）
 scripts/measure.py              规模与文件字节数测量（正文实测值来源）
 scripts/verify_xlsx.py          回读两个 xlsx 打印工作表/行数/表头
 scripts/hygiene_check.py        交付卫生扫描（密钥/本机地址/占位词）
@@ -77,20 +78,28 @@ docs/checks/                    全部检查的原始日志（证据）
    预期输出先打印「AC3 核对清单 A」（14 行、覆盖 72 个能力编码）与「AC3 核对清单 B」
    （10 行、覆盖 57 个类型及其 capability_code），随后照常输出 AC 核对与 `RESULT: PASS`。
 
-3. 生成 AC3 附录（表格版落盘，紧凑版加 `--print` 只打印）：
+3. 生成 AC3 附录（表格版落盘；加 `--print` 只打印，加 `--check` 只核对）：
    ```
    python scripts/dump_appendix.py
    ```
-   预期输出：写入 docs/appendix-a-capability-codes.md（72 个能力编码）与
-   docs/appendix-b-capability-mapping.md（57 个需求类型），末行 `APPENDIX: OK`，退出码 0。
+   预期输出：写入 docs/appendix-a-capability-codes.md（72 个能力编码）、
+   docs/appendix-b-capability-mapping.md（57 个需求类型）、docs/appendix-c-demand-types.md（57 个类型全量清单），
+   末行 `APPENDIX: OK`，退出码 0。
+
+   交付正文用的内联版（压缩附录 A 的 14 行编码区间 + 附录 C 的 57 行全量清单）：
+   ```
+   python scripts/dump_appendix.py --emit-inline
+   ```
+   预期输出：14 行「分组 名称 N 个：编码区间」+ 57 行「类型编码 名称｜分组｜定义｜样例｜能力编码｜P优先级」，
+   末行 `APPENDIX: OK`，退出码 0。这是正文附录 A/C 的唯一来源，禁止手写。
 
 4. 单元测试：
    ```
    python -m unittest discover -s tests -v
    ```
-    预期输出：`Ran 22 tests` ... `OK`，退出码 0。其中 FieldCoverageTest 断言 7 字段齐全与优先级分布，
-    AppendixTest 断言附录与数据逐条一致，NegativeGuardTest 为反向对照：
-    故意写入不存在的能力编码时校验必须报错。
+    预期输出：`Ran 24 tests` ... `OK`，退出码 0。其中 FieldCoverageTest 断言 7 字段齐全与优先级分布，
+    AppendixTest 与 InlineAppendixTest 断言附录（含正文内联附录 C 的 57 行、附录 A 的 14 行区间展开后 72 个编码）
+    与数据逐条一致，NegativeGuardTest 为反向对照：故意写入不存在的能力编码时校验必须报错。
 
 5. 规模测量：
    ```
@@ -111,16 +120,16 @@ docs/checks/                    全部检查的原始日志（证据）
    ```
    预期输出：`HYGIENE: PASS (0 风险项)`，退出码 0。
 
-上述 7 步的原始日志均保存在 docs/checks/ 下（render.log、validate.log、dump-codes.log、appendix.log、
-unittest.log、measure.log、xlsx-verify.log、hygiene.log）。
+上述步骤的原始日志均保存在 docs/checks/ 下（render.log、validate.log、dump-codes.log、appendix.log、
+appendix-inline.log、unittest.log、measure.log、xlsx-verify.log、hygiene.log）。
 
 ## 验收标准对照
 
 | AC | 要求 | 实现 | 证据 |
 | --- | --- | --- | --- |
-| AC1 | 不少于 8 个分组、40 个类型 | 10 个分组、57 个类型，每组 5–7 个 | docs/demand-type-dictionary.md、docs/checks/validate.log、docs/checks/measure.log |
-| AC2 | 每个类型附 1 条虚构描述样例 | 57/57 类型均有样例，均为虚构、不指向真实企业/个人 | docs/demand-description-examples.md、exports/demand-description-examples.xlsx、tests 用例 |
-| AC3 | 对应的能力供给类型编码在 S1-DD-019 中都存在 | 72 个能力编码的参照快照，本单引用的 50 个能力编码全部命中 | docs/appendix-a-capability-codes.md、docs/appendix-b-capability-mapping.md、docs/capability-mapping.md、exports/demand-capability-crosswalk.csv、docs/checks/validate.log、docs/checks/appendix.log |
+| AC1 | 不少于 8 个分组、40 个类型 | 10 个分组、57 个类型，每组 5–7 个 | docs/demand-type-dictionary.md、docs/appendix-c-demand-types.md、docs/checks/validate.log |
+| AC2 | 每个类型附 1 条虚构描述样例 | 57/57 类型均有样例，均为虚构、不指向真实企业/个人 | docs/demand-description-examples.md、exports/demand-description-examples.xlsx、docs/appendix-c-demand-types.md、tests 用例 |
+| AC3 | 对应的能力供给类型编码在 S1-DD-019 中都存在 | 72 个能力编码的参照快照（14 组），本单引用的 50 个能力编码全部命中 | docs/appendix-a-capability-codes.md、docs/appendix-b-capability-mapping.md、docs/appendix-c-demand-types.md、docs/capability-mapping.md、exports/demand-capability-crosswalk.csv、docs/checks/validate.log、docs/checks/appendix-inline.log |
 
 ## 与 S1-DD-019 的对接点（接口桩/mock 说明）
 
@@ -132,8 +141,9 @@ unittest.log、measure.log、xlsx-verify.log、hygiene.log）。
 正式集成时，此快照替换为读取 S1-DD-019 的在线/数据库编码表即可，字段契约不变：
 `capability_types[].code`、`name`、`group`。README 在此写明对接点，便于后续替换为真实接口。
 
-为了让评审不依赖仓库也能核对 AC3，交付正文的附录 A 原样列出了这 72 个编码，
-附录 B 列出了 57 个类型各自的 capability_code，两处内容均由 scripts/dump_appendix.py 现算，与快照逐条一致。
+为了让评审不依赖仓库也能核对 AC1/AC2/AC3，交付正文的附录 A 按 14 个分组给出 72 个编码的区间与条数，
+附录 C 一行一个类型列出 57 个类型的全部 7 个字段（含 capability_code 与匹配优先级 P 值）；
+两处内容均由 scripts/dump_appendix.py（--emit-inline）现算，与 data/ 逐条一致，正文自身即可完成核对。
 
 ## 数据与合规
 

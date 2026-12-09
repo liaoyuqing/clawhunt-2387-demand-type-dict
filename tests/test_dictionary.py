@@ -151,6 +151,40 @@ class AppendixTest(unittest.TestCase):
             self.assertIn("｜优先级 " + str(t["match_priority"]), joined)
 
 
+class InlineAppendixTest(unittest.TestCase):
+    """正文内联版（附录 A 压缩区间 + 附录 C 57 行）必须与数据逐条一致。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = load_dict()
+        cls.cap = load_capabilities()
+
+    def test_appendix_c_lines_match_data(self):
+        lines = appendix_lib.appendix_c_lines(self.doc)
+        self.assertEqual(len(lines), len(self.doc["demand_types"]))
+        names = {g["code"]: g["name"] for g in self.doc["groups"]}
+        for line, t in zip(lines, self.doc["demand_types"]):
+            parts = line.split("｜")
+            self.assertEqual(len(parts), 6, line)
+            self.assertEqual(parts[0], t["code"] + " " + t["name"])
+            self.assertEqual(parts[1], t["group"] + " " + names[t["group"]])
+            self.assertEqual(parts[2], t["definition"])
+            self.assertEqual(parts[3], t["example"])
+            self.assertEqual(parts[4], t["capability_code"])
+            self.assertEqual(parts[5], "P" + str(t["match_priority"]))
+
+    def test_appendix_a_ranges_cover_all_codes(self):
+        lines = appendix_lib.appendix_a_range_lines(self.cap)
+        self.assertEqual(len(lines), len(appendix_lib.capability_sections(self.cap)))
+        self.assertIn("SUP-TECH-01…06", " ".join(lines))
+        expanded: list[str] = []
+        for line in lines:
+            head, body = line.split("：", 1)
+            self.assertRegex(head, r"^[A-Z]{2,} .+ \d+ 个$")
+            expanded.extend(appendix_lib.expand_code_ranges(body))
+        self.assertEqual(expanded, [c["code"] for c in self.cap["capability_types"]])
+
+
 class FieldCoverageTest(unittest.TestCase):
     """工单范围要求的 7 个字段必须在全部类型上齐全。"""
 
