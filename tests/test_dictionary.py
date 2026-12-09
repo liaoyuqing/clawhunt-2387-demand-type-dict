@@ -20,6 +20,9 @@ from dictionary_lib import (  # noqa: E402
     validate,
 )
 
+import appendix_lib  # noqa: E402
+import dump_appendix  # noqa: E402
+
 
 class DictionaryDataTest(unittest.TestCase):
     @classmethod
@@ -103,6 +106,41 @@ class RenderTest(unittest.TestCase):
         for rel in ["exports/demand-type-dictionary.xlsx", "exports/demand-description-examples.xlsx"]:
             with self.subTest(rel=rel):
                 self.assertTrue((ROOT / rel).exists())
+
+
+class AppendixTest(unittest.TestCase):
+    """AC3 核对附录：能力编码清单与类型映射必须与数据逐条一致。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = load_dict()
+        cls.cap = load_capabilities()
+
+    def test_appendix_a_lists_all_capability_codes(self):
+        rows = appendix_lib.capability_table_rows(self.cap)
+        self.assertEqual(len(rows), 72)
+        self.assertEqual([r["编码"] for r in rows], [c["code"] for c in self.cap["capability_types"]])
+
+    def test_appendix_b_covers_every_demand_type(self):
+        rows = appendix_lib.mapping_table_rows(self.doc, self.cap)
+        self.assertEqual(len(rows), len(self.doc["demand_types"]))
+        self.assertTrue(all(r["命中S1-DD-019"] == "是" for r in rows))
+
+    def test_compact_lines_cover_all_items(self):
+        a = appendix_lib.compact_capability_lines(self.cap)
+        b = appendix_lib.compact_mapping_lines(self.doc, self.cap)
+        self.assertEqual(len(a), len(appendix_lib.capability_sections(self.cap)))
+        self.assertEqual(len(b), len(self.doc["groups"]))
+        joined_a = " ".join(a)
+        for item in self.cap["capability_types"]:
+            self.assertIn(item["code"], joined_a)
+        joined_b = " ".join(b)
+        for t in self.doc["demand_types"]:
+            self.assertIn(t["code"] + " " + t["name"] + "→" + t["capability_code"], joined_b)
+
+    def test_dump_appendix_check_passes(self):
+        self.assertEqual(dump_appendix.check(self.doc, self.cap), [])
+        self.assertEqual(len(appendix_lib.referenced_capability_codes(self.doc)), 50)
 
 
 class NegativeGuardTest(unittest.TestCase):

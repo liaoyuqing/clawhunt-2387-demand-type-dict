@@ -1,9 +1,0 @@
-exports/demand-type-dictionary.xlsx sheets=['分组概览', '需求类型明细']
-  sheet=分组概览 rows=11 (含表头) cols=5
-  header=序号 | 分组编码 | 分组名称 | 说明 | 类型数
-  sheet=需求类型明细 rows=58 (含表头) cols=8
-  header=分组编码 | 分组名称 | 类型编码 | 类型名称 | 定义 | 对应能力供给编码 | 对应能力供给名称 | 匹配优先级
-exports/demand-description-examples.xlsx sheets=['典型描述样例表']
-  sheet=典型描述样例表 rows=58 (含表头) cols=9
-  header=分组编码 | 分组名称 | 类型编码 | 类型名称 | 定义 | 典型描述样例 | 能力供给类型编码 | 能力供给类型名称 | 匹配优先级
-XLSX: OK

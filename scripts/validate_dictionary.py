@@ -3,7 +3,10 @@
 逐条核对验收标准并打印可机器读取的结论，退出码 0 表示全部通过，
 1 表示存在校验错误，2 表示用法错误。
 
-用法：python scripts/validate_dictionary.py [--json <输出路径>]
+用法：python scripts/validate_dictionary.py [--json <输出路径>] [--dump-codes]
+
+--dump-codes 会先打印两份 AC3 核对清单（S1-DD-019 的 72 个能力编码、
+57 个需求类型到能力编码的映射），再照常做 AC 校验，便于只读仓库时一次跑出证据。
 """
 from __future__ import annotations
 
@@ -12,6 +15,12 @@ import json
 import sys
 from pathlib import Path
 
+from appendix_lib import (
+    capability_sections,
+    compact_capability_lines,
+    compact_mapping_lines,
+    referenced_capability_codes,
+)
 from dictionary_lib import (
     build_example_rows,
     capability_index,
@@ -20,6 +29,19 @@ from dictionary_lib import (
     load_dict,
     validate,
 )
+
+def dump_codes(doc, cap) -> None:
+    """打印 AC3 核对清单：能力编码全量 + 类型到编码的映射。"""
+    print("== AC3 核对清单 A：S1-DD-019 能力编码（" + str(len(cap["capability_types"]))
+          + " 个 / " + str(len(capability_sections(cap))) + " 个分组）==")
+    for line in compact_capability_lines(cap):
+        print(line)
+    print("")
+    print("== AC3 核对清单 B：需求类型 → 能力编码（" + str(len(doc["demand_types"]))
+          + " 个类型 / 引用 " + str(len(referenced_capability_codes(doc))) + " 个不同编码）==")
+    for line in compact_mapping_lines(doc, cap):
+        print(line)
+    print("")
 
 
 def ac_report(doc, cap) -> dict:
@@ -42,10 +64,16 @@ def ac_report(doc, cap) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="校验需求类型标签字典")
     parser.add_argument("--json", dest="json_out", default=None)
+    parser.add_argument("--dump-codes", dest="dump_codes", action="store_true",
+                        help="先打印能力编码清单与类型映射，再做 AC 校验")
     args = parser.parse_args(argv)
 
     doc = load_dict()
     cap = load_capabilities()
+
+    if args.dump_codes:
+        dump_codes(doc, cap)
+
     errors = validate(doc, cap)
     report = ac_report(doc, cap)
 

@@ -1,3 +1,7 @@
+test_appendix_a_lists_all_capability_codes (test_dictionary.AppendixTest.test_appendix_a_lists_all_capability_codes) ... ok
+test_appendix_b_covers_every_demand_type (test_dictionary.AppendixTest.test_appendix_b_covers_every_demand_type) ... ok
+test_compact_lines_cover_all_items (test_dictionary.AppendixTest.test_compact_lines_cover_all_items) ... ok
+test_dump_appendix_check_passes (test_dictionary.AppendixTest.test_dump_appendix_check_passes) ... ok
 test_ac1_each_group_between_4_and_8 (test_dictionary.DictionaryDataTest.test_ac1_each_group_between_4_and_8) ... ok
 test_ac1_expected_groups_present (test_dictionary.DictionaryDataTest.test_ac1_expected_groups_present) ... ok
 test_ac1_group_count_at_least_8 (test_dictionary.DictionaryDataTest.test_ac1_group_count_at_least_8) ... ok
@@ -15,6 +19,6 @@ test_rendered_markdown_exists (test_dictionary.RenderTest.test_rendered_markdown
 test_xlsx_files_exist (test_dictionary.RenderTest.test_xlsx_files_exist) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.006s
+Ran 19 tests in 0.008s
 
 OK
