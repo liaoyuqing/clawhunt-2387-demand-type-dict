@@ -19,6 +19,7 @@ from appendix_lib import (
     capability_sections,
     compact_capability_lines,
     compact_mapping_lines,
+    priority_distribution,
     referenced_capability_codes,
 )
 from dictionary_lib import (
@@ -42,6 +43,18 @@ def dump_codes(doc, cap) -> None:
     for line in compact_mapping_lines(doc, cap):
         print(line)
     print("")
+
+
+REQUIRED_FIELDS = ["code", "name", "group", "definition", "example", "capability_code", "match_priority"]
+
+
+def field_assert(doc) -> tuple[int, int]:
+    """逐个类型断言 7 个字段齐全，返回 (齐全数, 总数)。"""
+    ok = 0
+    for t in doc["demand_types"]:
+        if all(k in t and t[k] not in (None, "") for k in REQUIRED_FIELDS):
+            ok += 1
+    return ok, len(doc["demand_types"])
 
 
 def ac_report(doc, cap) -> dict:
@@ -84,6 +97,12 @@ def main(argv: list[str] | None = None) -> int:
     print("AC2 含样例类型数      : " + str(report["AC2_含样例类型数"]) + " / " + str(len(doc["demand_types"])))
     print("AC3 能力编码存在数    : " + str(report["AC3_能力编码存在数"]) + " / " + str(report["AC3_能力编码总数"]))
     print("S1-DD-019 能力编码量  : " + str(report["S1DD019_能力编码总量"]))
+    ok_fields, total_fields = field_assert(doc)
+    print("字段齐全（7 字段）    : " + str(ok_fields) + " / " + str(total_fields)
+          + "  (" + "/".join(REQUIRED_FIELDS) + ")")
+    dist = priority_distribution(doc)
+    print("匹配优先级分布        : " + ", ".join(str(k) + "=" + str(v) for k, v in dist.items())
+          + "（合计 " + str(sum(dist.values())) + "）")
     print("")
 
     if errors:
@@ -96,6 +115,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     print("== 校验错误 0 项 ==")
+    print("ASSERT fields ok: " + str(field_assert(doc)[0]) + "/" + str(field_assert(doc)[1]))
     print("RESULT: PASS")
     if args.json_out:
         Path(args.json_out).write_text(json.dumps({"ok": True, "errors": [], "report": report}, ensure_ascii=False, indent=2), encoding="utf-8")

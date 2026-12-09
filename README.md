@@ -25,6 +25,8 @@
 - 分组：10 个（找客户、找供应商、找技术方案、找资金、找人才、找合作伙伴、找场地、找专业服务、找市场与渠道、找出海与跨境）
 - 需求类型：57 个，每组 5–7 个（要求每组 4–8 个）
 - 典型描述样例：57 条，覆盖全部类型
+- 每个类型的固定字段：类型编码、名称、所属分组、定义（≤40 字）、典型描述样例、capability_code、match_priority（建议的匹配优先级：1 最高，数值越大匹配越靠后，同分组内可并列）
+- 匹配优先级实测分布：1 = 23 个类型、2 = 22 个、3 = 12 个，合计 57 个（validate 脚本会打印「匹配优先级分布」并按 7 字段逐条断言 `ASSERT fields ok: 57/57`）
 
 ## 运行环境与依赖
 
@@ -65,7 +67,8 @@ docs/checks/                    全部检查的原始日志（证据）
    python scripts/validate_dictionary.py
    ```
    预期输出：AC1 分组数 10（要求 >= 8）、类型总数 57（要求 >= 40）；AC2 含样例 57/57；
-   AC3 能力编码存在 57/57；`RESULT: PASS`，退出码 0。
+    AC3 能力编码存在 57/57；字段齐全（7 字段）57/57；匹配优先级分布 1=23, 2=22, 3=12；
+`ASSERT fields ok: 57/57`；`RESULT: PASS`，退出码 0。
 
    AC3 想一步看到全部证据，加上 `--dump-codes`：
    ```
@@ -85,7 +88,8 @@ docs/checks/                    全部检查的原始日志（证据）
    ```
    python -m unittest discover -s tests -v
    ```
-    预期输出：`Ran 19 tests` ... `OK`，退出码 0。其中 NegativeGuardTest 为反向对照：
+    预期输出：`Ran 22 tests` ... `OK`，退出码 0。其中 FieldCoverageTest 断言 7 字段齐全与优先级分布，
+    AppendixTest 断言附录与数据逐条一致，NegativeGuardTest 为反向对照：
     故意写入不存在的能力编码时校验必须报错。
 
 5. 规模测量：

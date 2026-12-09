@@ -1,5 +1,6 @@
 test_appendix_a_lists_all_capability_codes (test_dictionary.AppendixTest.test_appendix_a_lists_all_capability_codes) ... ok
 test_appendix_b_covers_every_demand_type (test_dictionary.AppendixTest.test_appendix_b_covers_every_demand_type) ... ok
+test_appendix_b_rows_carry_match_priority (test_dictionary.AppendixTest.test_appendix_b_rows_carry_match_priority) ... ok
 test_compact_lines_cover_all_items (test_dictionary.AppendixTest.test_compact_lines_cover_all_items) ... ok
 test_dump_appendix_check_passes (test_dictionary.AppendixTest.test_dump_appendix_check_passes) ... ok
 test_ac1_each_group_between_4_and_8 (test_dictionary.DictionaryDataTest.test_ac1_each_group_between_4_and_8) ... ok
@@ -12,6 +13,8 @@ test_definition_length_within_limit (test_dictionary.DictionaryDataTest.test_def
 test_match_priority_range (test_dictionary.DictionaryDataTest.test_match_priority_range) ... ok
 test_type_codes_unique (test_dictionary.DictionaryDataTest.test_type_codes_unique) ... ok
 test_validate_has_no_errors (test_dictionary.DictionaryDataTest.test_validate_has_no_errors) ... ok
+test_all_types_have_seven_fields (test_dictionary.FieldCoverageTest.test_all_types_have_seven_fields) ... ok
+test_match_priority_distribution (test_dictionary.FieldCoverageTest.test_match_priority_distribution) ... ok
 test_bad_capability_code_is_caught (test_dictionary.NegativeGuardTest.test_bad_capability_code_is_caught) ... ok
 test_example_rows_have_capability_name (test_dictionary.RenderTest.test_example_rows_have_capability_name) ... ok
 test_example_rows_match_type_count (test_dictionary.RenderTest.test_example_rows_match_type_count) ... ok
@@ -19,6 +22,6 @@ test_rendered_markdown_exists (test_dictionary.RenderTest.test_rendered_markdown
 test_xlsx_files_exist (test_dictionary.RenderTest.test_xlsx_files_exist) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 0.008s
+Ran 22 tests in 0.006s
 
 OK

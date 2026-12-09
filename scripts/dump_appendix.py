@@ -25,6 +25,7 @@ from appendix_lib import (
     capability_sections,
     compact_capability_lines,
     compact_mapping_lines,
+    priority_distribution,
     referenced_capability_codes,
 )
 from dictionary_lib import ROOT, load_capabilities, load_dict
@@ -54,6 +55,8 @@ def check(doc, cap) -> list[str]:
     for t in doc["demand_types"]:
         if t["capability_code"] not in caps:
             errors.append("类型 " + t["code"] + " 的能力编码 " + t["capability_code"] + " 不在附录 A 中")
+        if not isinstance(t.get("match_priority"), int):
+            errors.append("类型 " + t["code"] + " 缺少匹配优先级 match_priority")
     labeled = sum(len(sec["items"]) for sec in capability_sections(cap))
     if labeled != total:
         errors.append("附录 A 分组合计 " + str(labeled) + " 与能力编码总数 " + str(total) + " 不一致")
@@ -93,6 +96,9 @@ def main(argv: list[str] | None = None) -> int:
     b_path.write_text(appendix_b_markdown(doc, cap), encoding="utf-8")
     print("written: " + str(a_path.relative_to(ROOT)) + " (" + str(len(cap["capability_types"])) + " 个能力编码)")
     print("written: " + str(b_path.relative_to(ROOT)) + " (" + str(len(doc["demand_types"])) + " 个需求类型)")
+    dist = priority_distribution(doc)
+    print("匹配优先级分布: " + "、".join("优先级 " + str(k) + " = " + str(v) + " 个" for k, v in dist.items())
+          + "，合计 " + str(sum(dist.values())) + " 个")
     print("APPENDIX: OK")
     return 0
 

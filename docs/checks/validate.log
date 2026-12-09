@@ -5,6 +5,9 @@ AC1 每组类型数        : DM-CUST=6, DM-SUP=6, DM-TECH=7, DM-FUND=5, DM-TAL=5
 AC2 含样例类型数      : 57 / 57
 AC3 能力编码存在数    : 57 / 57
 S1-DD-019 能力编码量  : 72
+字段齐全（7 字段）    : 57 / 57  (code/name/group/definition/example/capability_code/match_priority)
+匹配优先级分布        : 1=23, 2=22, 3=12（合计 57）
 
 == 校验错误 0 项 ==
+ASSERT fields ok: 57/57
 RESULT: PASS

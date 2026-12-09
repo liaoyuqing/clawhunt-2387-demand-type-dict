@@ -142,6 +142,36 @@ class AppendixTest(unittest.TestCase):
         self.assertEqual(dump_appendix.check(self.doc, self.cap), [])
         self.assertEqual(len(appendix_lib.referenced_capability_codes(self.doc)), 50)
 
+    def test_appendix_b_rows_carry_match_priority(self):
+        rows = appendix_lib.mapping_table_rows(self.doc, self.cap)
+        for row, t in zip(rows, self.doc["demand_types"]):
+            self.assertEqual(row["匹配优先级"], t["match_priority"])
+        joined = " ".join(appendix_lib.compact_mapping_lines(self.doc, self.cap))
+        for t in self.doc["demand_types"]:
+            self.assertIn("｜优先级 " + str(t["match_priority"]), joined)
+
+
+class FieldCoverageTest(unittest.TestCase):
+    """工单范围要求的 7 个字段必须在全部类型上齐全。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = load_dict()
+
+    def test_all_types_have_seven_fields(self):
+        from validate_dictionary import REQUIRED_FIELDS, field_assert
+        ok, total = field_assert(self.doc)
+        self.assertEqual(ok, total)
+        self.assertEqual(total, 57)
+        for t in self.doc["demand_types"]:
+            for k in REQUIRED_FIELDS:
+                self.assertNotIn(t.get(k), (None, ""), t["code"] + " 缺字段 " + k)
+
+    def test_match_priority_distribution(self):
+        dist = appendix_lib.priority_distribution(self.doc)
+        self.assertEqual(dist, {1: 23, 2: 22, 3: 12})
+        self.assertEqual(sum(dist.values()), 57)
+
 
 class NegativeGuardTest(unittest.TestCase):
     """反向对照：故意改坏数据时校验必须变红。"""

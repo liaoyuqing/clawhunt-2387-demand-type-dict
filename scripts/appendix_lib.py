@@ -57,20 +57,21 @@ def capability_table_rows(cap: dict[str, Any]) -> list[dict[str, str]]:
 
 
 def compact_mapping_lines(doc: dict[str, Any], cap: dict[str, Any]) -> list[str]:
-    """附录 B 紧凑版：每个需求分组一行，形如 类型编码 类型名→能力编码。"""
+    """附录 B 紧凑版：每个需求分组一行，形如 类型编码 类型名→能力编码｜优先级 N。"""
     by_group: dict[str, list[dict[str, Any]]] = {}
     for t in doc["demand_types"]:
         by_group.setdefault(t["group"], []).append(t)
     out: list[str] = []
     for g in sorted(doc["groups"], key=lambda x: x["order"]):
         items = by_group.get(g["code"], [])
-        parts = [t["code"] + " " + t["name"] + "→" + t["capability_code"] for t in items]
+        parts = [t["code"] + " " + t["name"] + "→" + t["capability_code"]
+                 + "｜优先级 " + str(t["match_priority"]) for t in items]
         out.append(g["code"] + " " + g["name"] + "（" + str(len(items)) + "）：" + "、".join(parts))
     return out
 
 
 def mapping_table_rows(doc: dict[str, Any], cap: dict[str, Any]) -> list[dict[str, Any]]:
-    """附录 B 表格版：类型编码 / 类型名称 / 分组 / 能力编码 / 能力名称 / 是否命中。"""
+    """附录 B 表格版：类型编码 / 类型名称 / 分组 / 能力编码 / 能力名称 / 是否命中 / 匹配优先级。"""
     caps = capability_index(cap)
     rows: list[dict[str, Any]] = []
     for group, t in iter_types(doc):
@@ -82,8 +83,17 @@ def mapping_table_rows(doc: dict[str, Any], cap: dict[str, Any]) -> list[dict[st
             "能力编码": code,
             "能力名称": caps.get(code, {}).get("name", ""),
             "命中S1-DD-019": "是" if code in caps else "否",
+            "匹配优先级": t["match_priority"],
         })
     return rows
+
+
+def priority_distribution(doc: dict[str, Any]) -> dict[int, int]:
+    """按 match_priority 统计类型数，返回 {优先级: 类型数}（升序）。"""
+    counts: dict[int, int] = {}
+    for t in doc["demand_types"]:
+        counts[t["match_priority"]] = counts.get(t["match_priority"], 0) + 1
+    return dict(sorted(counts.items()))
 
 
 def referenced_capability_codes(doc: dict[str, Any]) -> list[str]:
@@ -123,8 +133,9 @@ def appendix_b_markdown(doc: dict[str, Any], cap: dict[str, Any]) -> str:
         "",
         "本附录由 scripts/dump_appendix.py 从 data/demand_types.json 与 data/capability_ref.json 生成。",
         "共 " + str(len(rows)) + " 个需求类型，引用 " + str(len(used)) + " 个不同能力编码，全部可在附录 A 中查到。",
+        "匹配优先级取自每个类型的 match_priority 字段：1 为最高，数值越大匹配越靠后。",
         "",
-        md_table(["类型编码", "类型名称", "所属分组", "能力编码", "能力名称", "命中S1-DD-019"], rows),
+        md_table(["类型编码", "类型名称", "所属分组", "能力编码", "能力名称", "命中S1-DD-019", "匹配优先级"], rows),
         "",
         "## 被引用的能力编码去重清单（" + str(len(used)) + " 个）",
         "",
