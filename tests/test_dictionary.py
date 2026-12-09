@@ -34,8 +34,16 @@ class DictionaryDataTest(unittest.TestCase):
     def test_validate_has_no_errors(self):
         self.assertEqual(validate(self.doc, self.cap), [])
 
-    def test_ac1_group_count_at_least_8(self):
-        self.assertGreaterEqual(len(self.doc["groups"]), 8)
+    def test_ac1_group_count_is_eight(self):
+        self.assertEqual(len(self.doc["groups"]), 8)
+        self.assertEqual([g["name"] for g in self.doc["groups"]],
+                         ["找客户", "找供应商", "找技术方案", "找资金", "找人才", "找合作伙伴", "找场地", "找专业服务"])
+
+    def test_ac1_group_distribution(self):
+        counts = group_counts(self.doc)
+        self.assertEqual(counts, {"DM-CUST": 8, "DM-SUP": 8, "DM-TECH": 8, "DM-FUND": 6,
+                                  "DM-TAL": 6, "DM-PART": 8, "DM-SPACE": 6, "DM-PRO": 7})
+        self.assertEqual(sum(counts.values()), 57)
 
     def test_ac1_type_total_at_least_40(self):
         self.assertGreaterEqual(len(self.doc["demand_types"]), 40)
@@ -219,6 +227,12 @@ class NegativeGuardTest(unittest.TestCase):
         self.doc["demand_types"][0]["capability_code"] = "SUP-NOPE-99"
         errors = validate(self.doc, self.cap)
         self.assertTrue(any("不存在于 S1-DD-019" in e for e in errors))
+
+    def test_extra_group_is_caught(self):
+        self.doc["groups"].append({"order": 9, "code": "DM-EXTRA", "name": "多余分组",
+                                   "description": "反向对照用。"})
+        errors = validate(self.doc, self.cap)
+        self.assertTrue(any("应严格等于工单列出的 8 个方向" in e for e in errors))
 
 
 if __name__ == "__main__":

@@ -66,9 +66,12 @@ def validate(doc: dict[str, Any], cap: dict[str, Any]) -> list[str]:
     types = doc["demand_types"]
     caps = capability_index(cap)
 
-    # AC1: 分组数不少于 8、类型总数不少于 40
-    if len(groups) < rules["min_groups"]:
-        errors.append("分组数 " + str(len(groups)) + " 少于要求 " + str(rules["min_groups"]))
+    # AC1: 分组数必须严格等于工单列出的 8 个方向、类型总数不少于 40
+    want_groups = rules.get("group_count", 8)
+    if len(groups) != want_groups:
+        errors.append("分组数 " + str(len(groups)) + " 应严格等于工单列出的 "
+                      + str(want_groups) + " 个方向（找客户、找供应商、找技术方案、找资金、"
+                      + "找人才、找合作伙伴、找场地、找专业服务）")
     if len(types) < rules["min_types_total"]:
         errors.append("类型总数 " + str(len(types)) + " 少于要求 " + str(rules["min_types_total"]))
 

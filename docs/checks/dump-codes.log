@@ -15,21 +15,20 @@ EDU 教育培训（5）：SUP-EDU-01 职业技能培训、SUP-EDU-02 定制课�
 GLBL 跨境与外贸（5）：SUP-GLBL-01 海外市场准入、SUP-GLBL-02 报关与单证、SUP-GLBL-03 跨境物流与海外仓、SUP-GLBL-04 海外渠道运营、SUP-GLBL-05 跨境结算与汇率避险
 
 == AC3 核对清单 B：需求类型 → 能力编码（57 个类型 / 引用 50 个不同编码）==
-DM-CUST 找客户（6）：DEM-LEAD 客户线索获取→SUP-MKT-02｜优先级 2、DEM-PROMO 市场推广与获客→SUP-MKT-01｜优先级 1、DEM-CHANNEL 渠道拓展与分销→SUP-CHAN-02｜优先级 2、DEM-PRIVATE 私域会员运营→SUP-MKT-05｜优先级 1、DEM-BRAND 品牌与视觉设计→SUP-BRND-02｜优先级 3、DEM-REFERRAL 转介绍与异业引流→SUP-MKT-05｜优先级 3
-DM-SUP 找供应商（6）：DEM-SUPPLY 采购寻源→SUP-LOGI-04｜优先级 1、DEM-BATCH 批量生产代工→SUP-MFG-06｜优先级 2、DEM-SAMPLE 打样与试制→SUP-MFG-05｜优先级 1、DEM-PARTS 结构件加工→SUP-MFG-03｜优先级 2、DEM-ELEC 电子组装与测试→SUP-MFG-04｜优先级 2、DEM-LOGI 仓配与运输→SUP-LOGI-02｜优先级 3
-DM-TECH 找技术方案（7）：DEM-SOFT 软件定制开发→SUP-TECH-01｜优先级 1、DEM-APP 移动应用开发→SUP-TECH-02｜优先级 1、DEM-DATA 数据分析与报表→SUP-DAIA-02｜优先级 2、DEM-AI 智能应用落地→SUP-DAIA-04｜优先级 1、DEM-OPS 系统运维与托管→SUP-TECH-04｜优先级 2、DEM-INTEG 系统集成与接口→SUP-TECH-03｜优先级 2、DEM-ARCH 技术架构咨询→SUP-TECH-06｜优先级 3
-DM-FUND 找资金（5）：DEM-FUND 融资与资本对接→SUP-CAPI-01｜优先级 1、DEM-SUBSIDY 政策补贴申报→SUP-CAPI-02｜优先级 1、DEM-MA 并购与重组→SUP-CAPI-03｜优先级 1、DEM-EQUITY 产业基金投资→SUP-CAPI-04｜优先级 2、DEM-TAX 财税核算与筹划→SUP-LEGL-05｜优先级 3
-DM-TAL 找人才（5）：DEM-HIRE 招聘与人才配置→SUP-HRES-01｜优先级 1、DEM-BATCH-HIRE 批量招聘与派遣→SUP-HRES-02｜优先级 2、DEM-COMP 薪酬绩效设计→SUP-HRES-03｜优先级 2、DEM-TRAIN 培训与咨询→SUP-HRES-04｜优先级 2、DEM-OUTSRC 人力资源外包→SUP-HRES-05｜优先级 3
-DM-PART 找合作伙伴（6）：DEM-REGION-CHAN 区域经销合作→SUP-CHAN-01｜优先级 1、DEM-IND-CHAN 行业渠道代理→SUP-CHAN-02｜优先级 1、DEM-ECO-OP 电商代运营合作→SUP-CHAN-03｜优先级 2、DEM-PR-OP 公关传播合作→SUP-BRND-04｜优先级 3、DEM-CHAN-POLICY 渠道政策设计→SUP-CHAN-05｜优先级 3、DEM-FUND-COOP 产业基金合作→SUP-CAPI-04｜优先级 3
-DM-SPACE 找场地（5）：DEM-SPACE 场地租赁与会务→SUP-SPAC-01｜优先级 1、DEM-EXPO 会展搭建与舞美→SUP-SPAC-02｜优先级 1、DEM-OFFICE 办公空间装修→SUP-SPAC-03｜优先级 2、DEM-EQUIP 设备租赁与维保→SUP-SPAC-04｜优先级 2、DEM-PROP 园区物业与安保→SUP-SPAC-05｜优先级 3
-DM-PRO 找专业服务（6）：DEM-LEGAL 合同与合规审查→SUP-LEGL-01｜优先级 1、DEM-COMPLY 合规体系搭建→SUP-LEGL-02｜优先级 2、DEM-IP 知识产权与资质→SUP-LEGL-03｜优先级 1、DEM-BOOK 代理记账与报税→SUP-LEGL-04｜优先级 1、DEM-AUDIT 数据安全评估→SUP-DAIA-06｜优先级 2、DEM-CONSULT 管理咨询与内训→SUP-HRES-04｜优先级 3
-DM-MKT 找市场与渠道（6）：DEM-EVENT 活动策划与执行→SUP-MKT-03｜优先级 1、DEM-AD 搜索与信息流投放→SUP-MKT-02｜优先级 1、DEM-CONTENT 内容营销运营→SUP-MKT-01｜优先级 1、DEM-RSRCH 市场调研与洞察→SUP-MKT-04｜优先级 2、DEM-ECOM-OP 电商店铺代运营→SUP-CHAN-03｜优先级 2、DEM-KA 大客户直销→SUP-CHAN-04｜优先级 3
-DM-CROSS 找出海与跨境（5）：DEM-CROSS 跨境出海与报关→SUP-GLBL-02｜优先级 1、DEM-ACCESS 海外市场准入→SUP-GLBL-01｜优先级 1、DEM-XLOGI 跨境物流与海外仓→SUP-GLBL-03｜优先级 2、DEM-XCHAN 海外渠道运营→SUP-GLBL-04｜优先级 2、DEM-FX 跨境结算与汇率避险→SUP-GLBL-05｜优先级 2
+DM-CUST 找客户（8）：DEM-LEAD 客户线索获取→SUP-MKT-02｜优先级 2、DEM-PROMO 市场推广与获客→SUP-MKT-01｜优先级 1、DEM-CHANNEL 渠道拓展与分销→SUP-CHAN-02｜优先级 2、DEM-PRIVATE 私域会员运营→SUP-MKT-05｜优先级 1、DEM-REFERRAL 转介绍与异业引流→SUP-MKT-05｜优先级 3、DEM-AD 搜索与信息流投放→SUP-MKT-02｜优先级 1、DEM-CONTENT 内容营销运营→SUP-MKT-01｜优先级 1、DEM-KA 大客户直销→SUP-CHAN-04｜优先级 3
+DM-SUP 找供应商（8）：DEM-SUPPLY 采购寻源→SUP-LOGI-04｜优先级 1、DEM-BATCH 批量生产代工→SUP-MFG-06｜优先级 2、DEM-SAMPLE 打样与试制→SUP-MFG-05｜优先级 1、DEM-PARTS 结构件加工→SUP-MFG-03｜优先级 2、DEM-ELEC 电子组装与测试→SUP-MFG-04｜优先级 2、DEM-LOGI 仓配与运输→SUP-LOGI-02｜优先级 3、DEM-CROSS 跨境出海与报关→SUP-GLBL-02｜优先级 1、DEM-XLOGI 跨境物流与海外仓→SUP-GLBL-03｜优先级 2
+DM-TECH 找技术方案（8）：DEM-SOFT 软件定制开发→SUP-TECH-01｜优先级 1、DEM-APP 移动应用开发→SUP-TECH-02｜优先级 1、DEM-DATA 数据分析与报表→SUP-DAIA-02｜优先级 2、DEM-AI 智能应用落地→SUP-DAIA-04｜优先级 1、DEM-OPS 系统运维与托管→SUP-TECH-04｜优先级 2、DEM-INTEG 系统集成与接口→SUP-TECH-03｜优先级 2、DEM-ARCH 技术架构咨询→SUP-TECH-06｜优先级 3、DEM-AUDIT 数据安全评估→SUP-DAIA-06｜优先级 2
+DM-FUND 找资金（6）：DEM-FUND 融资与资本对接→SUP-CAPI-01｜优先级 1、DEM-SUBSIDY 政策补贴申报→SUP-CAPI-02｜优先级 1、DEM-MA 并购与重组→SUP-CAPI-03｜优先级 1、DEM-EQUITY 产业基金投资→SUP-CAPI-04｜优先级 2、DEM-TAX 财税核算与筹划→SUP-LEGL-05｜优先级 3、DEM-FX 跨境结算与汇率避险→SUP-GLBL-05｜优先级 2
+DM-TAL 找人才（6）：DEM-HIRE 招聘与人才配置→SUP-HRES-01｜优先级 1、DEM-BATCH-HIRE 批量招聘与派遣→SUP-HRES-02｜优先级 2、DEM-COMP 薪酬绩效设计→SUP-HRES-03｜优先级 2、DEM-TRAIN 培训与咨询→SUP-HRES-04｜优先级 2、DEM-OUTSRC 人力资源外包→SUP-HRES-05｜优先级 3、DEM-CONSULT 管理咨询与内训→SUP-HRES-04｜优先级 3
+DM-PART 找合作伙伴（8）：DEM-REGION-CHAN 区域经销合作→SUP-CHAN-01｜优先级 1、DEM-IND-CHAN 行业渠道代理→SUP-CHAN-02｜优先级 1、DEM-ECO-OP 电商代运营合作→SUP-CHAN-03｜优先级 2、DEM-PR-OP 公关传播合作→SUP-BRND-04｜优先级 3、DEM-CHAN-POLICY 渠道政策设计→SUP-CHAN-05｜优先级 3、DEM-FUND-COOP 产业基金合作→SUP-CAPI-04｜优先级 3、DEM-ECOM-OP 电商店铺代运营→SUP-CHAN-03｜优先级 2、DEM-XCHAN 海外渠道运营→SUP-GLBL-04｜优先级 2
+DM-SPACE 找场地（6）：DEM-SPACE 场地租赁与会务→SUP-SPAC-01｜优先级 1、DEM-EXPO 会展搭建与舞美→SUP-SPAC-02｜优先级 1、DEM-OFFICE 办公空间装修→SUP-SPAC-03｜优先级 2、DEM-EQUIP 设备租赁与维保→SUP-SPAC-04｜优先级 2、DEM-PROP 园区物业与安保→SUP-SPAC-05｜优先级 3、DEM-EVENT 活动策划与执行→SUP-MKT-03｜优先级 1
+DM-PRO 找专业服务（7）：DEM-BRAND 品牌与视觉设计→SUP-BRND-02｜优先级 3、DEM-LEGAL 合同与合规审查→SUP-LEGL-01｜优先级 1、DEM-COMPLY 合规体系搭建→SUP-LEGL-02｜优先级 2、DEM-IP 知识产权与资质→SUP-LEGL-03｜优先级 1、DEM-BOOK 代理记账与报税→SUP-LEGL-04｜优先级 1、DEM-RSRCH 市场调研与洞察→SUP-MKT-04｜优先级 2、DEM-ACCESS 海外市场准入→SUP-GLBL-01｜优先级 1
 
 == AC 核对 ==
-AC1 分组数            : 10 (要求 >= 8)
+AC1 分组数            : 8 (要求 = 8，即工单列出的 8 个方向)
 AC1 类型总数          : 57 (要求 >= 40)
-AC1 每组类型数        : DM-CUST=6, DM-SUP=6, DM-TECH=7, DM-FUND=5, DM-TAL=5, DM-PART=6, DM-SPACE=5, DM-PRO=6, DM-MKT=6, DM-CROSS=5
+AC1 每组类型数        : DM-CUST=8, DM-SUP=8, DM-TECH=8, DM-FUND=6, DM-TAL=6, DM-PART=8, DM-SPACE=6, DM-PRO=7
+AC1 每组 4-8 约束     : 最小 6，最大 8（要求每组 4-8）
 AC2 含样例类型数      : 57 / 57
 AC3 能力编码存在数    : 57 / 57
 S1-DD-019 能力编码量  : 72

@@ -7,7 +7,8 @@
     "stage": "Stage i 蓝图与命名 / 模块：数据字典与标签字典初稿",
     "purpose": "描述会员企业发布的需求属于哪一类，与能力供给类型编码配对使用。",
     "updated": "2026-12-09",
-    "capability_source_ticket": "S1-DD-019"
+    "capability_source_ticket": "S1-DD-019",
+    "grouping_basis": "分组严格采用工单 S1-DD-020 列出的 8 个方向（找客户、找供应商、找技术方案、找资金、找人才、找合作伙伴、找场地、找专业服务），每组 4–8 个类型。"
   },
   "conventions": {
     "demand_code": "DEM-{语义缩写}",
@@ -27,7 +28,8 @@
     "max_name_chars": 16,
     "match_priority_min": 1,
     "match_priority_max": 5,
-    "require_capability_code_exists_in_s1dd019": true
+    "require_capability_code_exists_in_s1dd019": true,
+    "group_count": 8
   },
   "groups": [
     {
@@ -77,18 +79,6 @@
       "code": "DM-PRO",
       "name": "找专业服务",
       "description": "会员企业希望获得法律、财税、合规等专业服务。"
-    },
-    {
-      "order": 9,
-      "code": "DM-MKT",
-      "name": "找市场与渠道",
-      "description": "会员企业希望开展市场活动、内容与渠道销售。"
-    },
-    {
-      "order": 10,
-      "code": "DM-CROSS",
-      "name": "找出海与跨境",
-      "description": "会员企业希望开展海外市场与跨境业务。"
     }
   ],
   "demand_types": [
@@ -131,7 +121,7 @@
     {
       "code": "DEM-BRAND",
       "name": "品牌与视觉设计",
-      "group": "DM-CUST",
+      "group": "DM-PRO",
       "definition": "需要品牌视觉与传播物料设计。",
       "example": "想为新品牌设计一套视觉识别手册。",
       "capability_code": "SUP-BRND-02",
@@ -491,7 +481,7 @@
     {
       "code": "DEM-AUDIT",
       "name": "数据安全评估",
-      "group": "DM-PRO",
+      "group": "DM-TECH",
       "definition": "需要数据安全评估服务。",
       "example": "想做一次数据安全合规评估。",
       "capability_code": "SUP-DAIA-06",
@@ -500,7 +490,7 @@
     {
       "code": "DEM-CONSULT",
       "name": "管理咨询与内训",
-      "group": "DM-PRO",
+      "group": "DM-TAL",
       "definition": "需要管理咨询与内训支持。",
       "example": "想请顾问梳理组织与流程。",
       "capability_code": "SUP-HRES-04",
@@ -509,7 +499,7 @@
     {
       "code": "DEM-EVENT",
       "name": "活动策划与执行",
-      "group": "DM-MKT",
+      "group": "DM-SPACE",
       "definition": "需要活动策划与落地执行。",
       "example": "想办一场行业客户沙龙。",
       "capability_code": "SUP-MKT-03",
@@ -518,7 +508,7 @@
     {
       "code": "DEM-AD",
       "name": "搜索与信息流投放",
-      "group": "DM-MKT",
+      "group": "DM-CUST",
       "definition": "需要搜索或信息流广告投放。",
       "example": "想在短视频平台投放获客广告。",
       "capability_code": "SUP-MKT-02",
@@ -527,7 +517,7 @@
     {
       "code": "DEM-CONTENT",
       "name": "内容营销运营",
-      "group": "DM-MKT",
+      "group": "DM-CUST",
       "definition": "需要内容营销与运营支持。",
       "example": "想持续产出行业干货内容。",
       "capability_code": "SUP-MKT-01",
@@ -536,7 +526,7 @@
     {
       "code": "DEM-RSRCH",
       "name": "市场调研与洞察",
-      "group": "DM-MKT",
+      "group": "DM-PRO",
       "definition": "需要市场与竞品调研结论。",
       "example": "想了解同类产品的定价区间。",
       "capability_code": "SUP-MKT-04",
@@ -545,7 +535,7 @@
     {
       "code": "DEM-ECOM-OP",
       "name": "电商店铺代运营",
-      "group": "DM-MKT",
+      "group": "DM-PART",
       "definition": "需要电商店铺日常运营。",
       "example": "想找人打理京东旗舰店。",
       "capability_code": "SUP-CHAN-03",
@@ -554,7 +544,7 @@
     {
       "code": "DEM-KA",
       "name": "大客户直销",
-      "group": "DM-MKT",
+      "group": "DM-CUST",
       "definition": "需要大客户直销拓展支持。",
       "example": "想攻坚几家大型企业客户。",
       "capability_code": "SUP-CHAN-04",
@@ -563,7 +553,7 @@
     {
       "code": "DEM-CROSS",
       "name": "跨境出海与报关",
-      "group": "DM-CROSS",
+      "group": "DM-SUP",
       "definition": "需要报关与跨境履约支持。",
       "example": "想把产品卖到东南亚市场。",
       "capability_code": "SUP-GLBL-02",
@@ -572,7 +562,7 @@
     {
       "code": "DEM-ACCESS",
       "name": "海外市场准入",
-      "group": "DM-CROSS",
+      "group": "DM-PRO",
       "definition": "需要海外市场准入合规支持。",
       "example": "想让产品通过欧盟认证准入。",
       "capability_code": "SUP-GLBL-01",
@@ -581,7 +571,7 @@
     {
       "code": "DEM-XLOGI",
       "name": "跨境物流与海外仓",
-      "group": "DM-CROSS",
+      "group": "DM-SUP",
       "definition": "需要跨境物流与海外仓服务。",
       "example": "想在海外设仓备货发货。",
       "capability_code": "SUP-GLBL-03",
@@ -590,7 +580,7 @@
     {
       "code": "DEM-XCHAN",
       "name": "海外渠道运营",
-      "group": "DM-CROSS",
+      "group": "DM-PART",
       "definition": "需要海外渠道运营合作。",
       "example": "想在海外电商平台开店运营。",
       "capability_code": "SUP-GLBL-04",
@@ -599,7 +589,7 @@
     {
       "code": "DEM-FX",
       "name": "跨境结算与汇率避险",
-      "group": "DM-CROSS",
+      "group": "DM-FUND",
       "definition": "需要跨境结算与汇率避险。",
       "example": "想锁定美元收款汇率风险。",
       "capability_code": "SUP-GLBL-05",

@@ -1,11 +1,11 @@
-分组数        : 10
+分组数        : 8
 需求类型数    : 57
 样例行数      : 57
 
-docs/demand-type-dictionary.md bytes=8809 lines=143
-docs/demand-description-examples.md bytes=5974 lines=68
-exports/demand-type-dictionary.xlsx bytes=11435
-exports/demand-description-examples.xlsx bytes=11728
-exports/demand-description-examples.csv bytes=9635 lines=58
+docs/demand-type-dictionary.md bytes=8295 lines=131
+docs/demand-description-examples.md bytes=5973 lines=68
+exports/demand-type-dictionary.xlsx bytes=11301
+exports/demand-description-examples.xlsx bytes=11747
+exports/demand-description-examples.csv bytes=9564 lines=58
 docs/capability-mapping.md bytes=4945 lines=61
 exports/demand-capability-crosswalk.csv bytes=4020 lines=51

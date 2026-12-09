@@ -10,7 +10,7 @@
 | DEM-PROMO | 市场推广与获客 | DM-CUST 找客户 | SUP-MKT-01 | 内容营销运营 | 是 | 1 |
 | DEM-CHANNEL | 渠道拓展与分销 | DM-CUST 找客户 | SUP-CHAN-02 | 行业渠道代理 | 是 | 2 |
 | DEM-PRIVATE | 私域会员运营 | DM-CUST 找客户 | SUP-MKT-05 | 私域与会员增长 | 是 | 1 |
-| DEM-BRAND | 品牌与视觉设计 | DM-CUST 找客户 | SUP-BRND-02 | 视觉识别设计 | 是 | 3 |
+| DEM-BRAND | 品牌与视觉设计 | DM-PRO 找专业服务 | SUP-BRND-02 | 视觉识别设计 | 是 | 3 |
 | DEM-REFERRAL | 转介绍与异业引流 | DM-CUST 找客户 | SUP-MKT-05 | 私域与会员增长 | 是 | 3 |
 | DEM-SUPPLY | 采购寻源 | DM-SUP 找供应商 | SUP-LOGI-04 | 采购寻源 | 是 | 1 |
 | DEM-BATCH | 批量生产代工 | DM-SUP 找供应商 | SUP-MFG-06 | 产线代工与产能共享 | 是 | 2 |
@@ -50,19 +50,19 @@
 | DEM-COMPLY | 合规体系搭建 | DM-PRO 找专业服务 | SUP-LEGL-02 | 合规体系搭建 | 是 | 2 |
 | DEM-IP | 知识产权与资质 | DM-PRO 找专业服务 | SUP-LEGL-03 | 知识产权申请 | 是 | 1 |
 | DEM-BOOK | 代理记账与报税 | DM-PRO 找专业服务 | SUP-LEGL-04 | 代理记账与报税 | 是 | 1 |
-| DEM-AUDIT | 数据安全评估 | DM-PRO 找专业服务 | SUP-DAIA-06 | 数据安全评估 | 是 | 2 |
-| DEM-CONSULT | 管理咨询与内训 | DM-PRO 找专业服务 | SUP-HRES-04 | 企业内训交付 | 是 | 3 |
-| DEM-EVENT | 活动策划与执行 | DM-MKT 找市场与渠道 | SUP-MKT-03 | 活动与展会执行 | 是 | 1 |
-| DEM-AD | 搜索与信息流投放 | DM-MKT 找市场与渠道 | SUP-MKT-02 | 搜索与信息流投放 | 是 | 1 |
-| DEM-CONTENT | 内容营销运营 | DM-MKT 找市场与渠道 | SUP-MKT-01 | 内容营销运营 | 是 | 1 |
-| DEM-RSRCH | 市场调研与洞察 | DM-MKT 找市场与渠道 | SUP-MKT-04 | 市场调研与竞品分析 | 是 | 2 |
-| DEM-ECOM-OP | 电商店铺代运营 | DM-MKT 找市场与渠道 | SUP-CHAN-03 | 电商店铺代运营 | 是 | 2 |
-| DEM-KA | 大客户直销 | DM-MKT 找市场与渠道 | SUP-CHAN-04 | 大客户直销 | 是 | 3 |
-| DEM-CROSS | 跨境出海与报关 | DM-CROSS 找出海与跨境 | SUP-GLBL-02 | 报关与单证 | 是 | 1 |
-| DEM-ACCESS | 海外市场准入 | DM-CROSS 找出海与跨境 | SUP-GLBL-01 | 海外市场准入 | 是 | 1 |
-| DEM-XLOGI | 跨境物流与海外仓 | DM-CROSS 找出海与跨境 | SUP-GLBL-03 | 跨境物流与海外仓 | 是 | 2 |
-| DEM-XCHAN | 海外渠道运营 | DM-CROSS 找出海与跨境 | SUP-GLBL-04 | 海外渠道运营 | 是 | 2 |
-| DEM-FX | 跨境结算与汇率避险 | DM-CROSS 找出海与跨境 | SUP-GLBL-05 | 跨境结算与汇率避险 | 是 | 2 |
+| DEM-AUDIT | 数据安全评估 | DM-TECH 找技术方案 | SUP-DAIA-06 | 数据安全评估 | 是 | 2 |
+| DEM-CONSULT | 管理咨询与内训 | DM-TAL 找人才 | SUP-HRES-04 | 企业内训交付 | 是 | 3 |
+| DEM-EVENT | 活动策划与执行 | DM-SPACE 找场地 | SUP-MKT-03 | 活动与展会执行 | 是 | 1 |
+| DEM-AD | 搜索与信息流投放 | DM-CUST 找客户 | SUP-MKT-02 | 搜索与信息流投放 | 是 | 1 |
+| DEM-CONTENT | 内容营销运营 | DM-CUST 找客户 | SUP-MKT-01 | 内容营销运营 | 是 | 1 |
+| DEM-RSRCH | 市场调研与洞察 | DM-PRO 找专业服务 | SUP-MKT-04 | 市场调研与竞品分析 | 是 | 2 |
+| DEM-ECOM-OP | 电商店铺代运营 | DM-PART 找合作伙伴 | SUP-CHAN-03 | 电商店铺代运营 | 是 | 2 |
+| DEM-KA | 大客户直销 | DM-CUST 找客户 | SUP-CHAN-04 | 大客户直销 | 是 | 3 |
+| DEM-CROSS | 跨境出海与报关 | DM-SUP 找供应商 | SUP-GLBL-02 | 报关与单证 | 是 | 1 |
+| DEM-ACCESS | 海外市场准入 | DM-PRO 找专业服务 | SUP-GLBL-01 | 海外市场准入 | 是 | 1 |
+| DEM-XLOGI | 跨境物流与海外仓 | DM-SUP 找供应商 | SUP-GLBL-03 | 跨境物流与海外仓 | 是 | 2 |
+| DEM-XCHAN | 海外渠道运营 | DM-PART 找合作伙伴 | SUP-GLBL-04 | 海外渠道运营 | 是 | 2 |
+| DEM-FX | 跨境结算与汇率避险 | DM-FUND 找资金 | SUP-GLBL-05 | 跨境结算与汇率避险 | 是 | 2 |
 
 ## 被引用的能力编码去重清单（50 个）
 

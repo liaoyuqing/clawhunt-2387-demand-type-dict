@@ -5,7 +5,8 @@ test_compact_lines_cover_all_items (test_dictionary.AppendixTest.test_compact_li
 test_dump_appendix_check_passes (test_dictionary.AppendixTest.test_dump_appendix_check_passes) ... ok
 test_ac1_each_group_between_4_and_8 (test_dictionary.DictionaryDataTest.test_ac1_each_group_between_4_and_8) ... ok
 test_ac1_expected_groups_present (test_dictionary.DictionaryDataTest.test_ac1_expected_groups_present) ... ok
-test_ac1_group_count_at_least_8 (test_dictionary.DictionaryDataTest.test_ac1_group_count_at_least_8) ... ok
+test_ac1_group_count_is_eight (test_dictionary.DictionaryDataTest.test_ac1_group_count_is_eight) ... ok
+test_ac1_group_distribution (test_dictionary.DictionaryDataTest.test_ac1_group_distribution) ... ok
 test_ac1_type_total_at_least_40 (test_dictionary.DictionaryDataTest.test_ac1_type_total_at_least_40) ... ok
 test_ac2_every_type_has_example (test_dictionary.DictionaryDataTest.test_ac2_every_type_has_example) ... ok
 test_ac3_every_capability_code_exists_in_s1dd019 (test_dictionary.DictionaryDataTest.test_ac3_every_capability_code_exists_in_s1dd019) ... ok
@@ -18,12 +19,13 @@ test_match_priority_distribution (test_dictionary.FieldCoverageTest.test_match_p
 test_appendix_a_ranges_cover_all_codes (test_dictionary.InlineAppendixTest.test_appendix_a_ranges_cover_all_codes) ... ok
 test_appendix_c_lines_match_data (test_dictionary.InlineAppendixTest.test_appendix_c_lines_match_data) ... ok
 test_bad_capability_code_is_caught (test_dictionary.NegativeGuardTest.test_bad_capability_code_is_caught) ... ok
+test_extra_group_is_caught (test_dictionary.NegativeGuardTest.test_extra_group_is_caught) ... ok
 test_example_rows_have_capability_name (test_dictionary.RenderTest.test_example_rows_have_capability_name) ... ok
 test_example_rows_match_type_count (test_dictionary.RenderTest.test_example_rows_match_type_count) ... ok
 test_rendered_markdown_exists (test_dictionary.RenderTest.test_rendered_markdown_exists) ... ok
 test_xlsx_files_exist (test_dictionary.RenderTest.test_xlsx_files_exist) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 0.011s
+Ran 26 tests in 0.025s
 
 OK

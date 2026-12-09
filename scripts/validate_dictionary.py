@@ -65,6 +65,7 @@ def ac_report(doc, cap) -> dict:
     cap_ok = [t for t in types if t["capability_code"] in caps]
     return {
         "AC1_分组数": len(doc["groups"]),
+        "AC1_要求分组数": doc["rules"].get("group_count", 8),
         "AC1_类型总数": len(types),
         "AC1_分组内类型数": counts,
         "AC2_含样例类型数": len(examples),
@@ -91,9 +92,13 @@ def main(argv: list[str] | None = None) -> int:
     report = ac_report(doc, cap)
 
     print("== AC 核对 ==")
-    print("AC1 分组数            : " + str(report["AC1_分组数"]) + " (要求 >= 8)")
+    print("AC1 分组数            : " + str(report["AC1_分组数"]) + " (要求 = "
+          + str(report["AC1_要求分组数"]) + "，即工单列出的 8 个方向)")
     print("AC1 类型总数          : " + str(report["AC1_类型总数"]) + " (要求 >= 40)")
     print("AC1 每组类型数        : " + ", ".join(k + "=" + str(v) for k, v in report["AC1_分组内类型数"].items()))
+    _counts = list(report["AC1_分组内类型数"].values())
+    print("AC1 每组 4-8 约束     : 最小 " + str(min(_counts)) + "，最大 " + str(max(_counts))
+          + "（要求每组 4-8）")
     print("AC2 含样例类型数      : " + str(report["AC2_含样例类型数"]) + " / " + str(len(doc["demand_types"])))
     print("AC3 能力编码存在数    : " + str(report["AC3_能力编码存在数"]) + " / " + str(report["AC3_能力编码总数"]))
     print("S1-DD-019 能力编码量  : " + str(report["S1DD019_能力编码总量"]))

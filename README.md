@@ -23,8 +23,8 @@
 
 ## 规模
 
-- 分组：10 个（找客户、找供应商、找技术方案、找资金、找人才、找合作伙伴、找场地、找专业服务、找市场与渠道、找出海与跨境）
-- 需求类型：57 个，每组 5–7 个（要求每组 4–8 个）
+- 分组：8 个（找客户、找供应商、找技术方案、找资金、找人才、找合作伙伴、找场地、找专业服务），严格采用工单列出的 8 个方向
+- 需求类型：57 个，每组 6–8 个（要求每组 4–8 个），分布 8/8/8/6/6/8/6/7
 - 典型描述样例：57 条，覆盖全部类型
 - 每个类型的固定字段：类型编码、名称、所属分组、定义（≤40 字）、典型描述样例、capability_code、match_priority（建议的匹配优先级：1 最高，数值越大匹配越靠后，同分组内可并列）
 - 匹配优先级实测分布：1 = 23 个类型、2 = 22 个、3 = 12 个，合计 57 个（validate 脚本会打印「匹配优先级分布」并按 7 字段逐条断言 `ASSERT fields ok: 57/57`）
@@ -67,7 +67,8 @@ docs/checks/                    全部检查的原始日志（证据）
    ```
    python scripts/validate_dictionary.py
    ```
-   预期输出：AC1 分组数 10（要求 >= 8）、类型总数 57（要求 >= 40）；AC2 含样例 57/57；
+   预期输出：AC1 分组数 8（要求 = 8，即工单列出的 8 个方向）、类型总数 57（要求 >= 40）；
+    每组 4-8 约束 最小 6 最大 8；AC2 含样例 57/57；
     AC3 能力编码存在 57/57；字段齐全（7 字段）57/57；匹配优先级分布 1=23, 2=22, 3=12；
 `ASSERT fields ok: 57/57`；`RESULT: PASS`，退出码 0。
 
@@ -76,7 +77,7 @@ docs/checks/                    全部检查的原始日志（证据）
    python scripts/validate_dictionary.py --dump-codes
    ```
    预期输出先打印「AC3 核对清单 A」（14 行、覆盖 72 个能力编码）与「AC3 核对清单 B」
-   （10 行、覆盖 57 个类型及其 capability_code），随后照常输出 AC 核对与 `RESULT: PASS`。
+   （8 行、覆盖 57 个类型及其 capability_code），随后照常输出 AC 核对与 `RESULT: PASS`。
 
 3. 生成 AC3 附录（表格版落盘；加 `--print` 只打印，加 `--check` 只核对）：
    ```
@@ -97,22 +98,23 @@ docs/checks/                    全部检查的原始日志（证据）
    ```
    python -m unittest discover -s tests -v
    ```
-    预期输出：`Ran 24 tests` ... `OK`，退出码 0。其中 FieldCoverageTest 断言 7 字段齐全与优先级分布，
+    预期输出：`Ran 26 tests` ... `OK`，退出码 0。其中 FieldCoverageTest 断言 7 字段齐全与优先级分布，
     AppendixTest 与 InlineAppendixTest 断言附录（含正文内联附录 C 的 57 行、附录 A 的 14 行区间展开后 72 个编码）
-    与数据逐条一致，NegativeGuardTest 为反向对照：故意写入不存在的能力编码时校验必须报错。
+    与数据逐条一致，DictionaryDataTest 断言分组数严格为 8 且分布为 8/8/8/6/6/8/6/7；
+    NegativeGuardTest 为反向对照：故意写入不存在的能力编码、或增加第 9 个分组时校验必须报错。
 
 5. 规模测量：
    ```
    python scripts/measure.py
    ```
-    预期输出：分组数 10、需求类型数 57、样例行数 57 及各产物字节数。字节数仅供对照，
+    预期输出：分组数 8、需求类型数 57、样例行数 57 及各产物字节数。字节数仅供对照，
     随行尾符/编码/运行环境可能小幅浮动，不作为验收判据；验收以 validate 的 RESULT 与 verify_xlsx 的 XLSX 结论为准。
 
 6. 回读 xlsx：
    ```
    python scripts/verify_xlsx.py
    ```
-   预期输出：列出两个 xlsx 的工作表名与行数（分组概览 11 行、明细 58 行、样例 58 行，均含表头），末行 `XLSX: OK`。
+   预期输出：列出两个 xlsx 的工作表名与行数（分组概览 9 行、明细 58 行、样例 58 行，均含表头），末行 `XLSX: OK`。
 
 7. 交付卫生检查：
    ```
@@ -127,7 +129,7 @@ appendix-inline.log、unittest.log、measure.log、xlsx-verify.log、hygiene.log
 
 | AC | 要求 | 实现 | 证据 |
 | --- | --- | --- | --- |
-| AC1 | 不少于 8 个分组、40 个类型 | 10 个分组、57 个类型，每组 5–7 个 | docs/demand-type-dictionary.md、docs/appendix-c-demand-types.md、docs/checks/validate.log |
+| AC1 | 8 个分组（工单示例的 8 个方向）、每组 4–8 个类型、合计不少于 40 | 8 个分组、57 个类型，分布 8/8/8/6/6/8/6/7，每组均在 4–8 内 | docs/demand-type-dictionary.md、docs/appendix-c-demand-types.md、docs/checks/validate.log |
 | AC2 | 每个类型附 1 条虚构描述样例 | 57/57 类型均有样例，均为虚构、不指向真实企业/个人 | docs/demand-description-examples.md、exports/demand-description-examples.xlsx、docs/appendix-c-demand-types.md、tests 用例 |
 | AC3 | 对应的能力供给类型编码在 S1-DD-019 中都存在 | 72 个能力编码的参照快照（14 组），本单引用的 50 个能力编码全部命中 | docs/appendix-a-capability-codes.md、docs/appendix-b-capability-mapping.md、docs/appendix-c-demand-types.md、docs/capability-mapping.md、exports/demand-capability-crosswalk.csv、docs/checks/validate.log、docs/checks/appendix-inline.log |
 
