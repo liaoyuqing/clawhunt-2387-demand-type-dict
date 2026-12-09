@@ -1,0 +1,38 @@
+== AC3 核对清单 A：S1-DD-019 能力编码（72 个 / 14 个分组）==
+TECH 技术研发（6）：SUP-TECH-01 定制软件研发、SUP-TECH-02 移动应用开发、SUP-TECH-03 系统集成与接口对接、SUP-TECH-04 云资源部署与运维托管、SUP-TECH-05 嵌入式与硬件研发、SUP-TECH-06 技术架构咨询
+PDES 产品设计（5）：SUP-PDES-01 工业产品外观设计、SUP-PDES-02 结构设计与工程出图、SUP-PDES-03 包装与印刷设计、SUP-PDES-04 交互与界面设计、SUP-PDES-05 设计规范与组件库
+MFG 生产制造（6）：SUP-MFG-01 精密机加工、SUP-MFG-02 模具与注塑成型、SUP-MFG-03 钣金与结构件加工、SUP-MFG-04 电子组装与测试、SUP-MFG-05 小批量试制、SUP-MFG-06 产线代工与产能共享
+CHAN 渠道与销售（5）：SUP-CHAN-01 区域经销网络、SUP-CHAN-02 行业渠道代理、SUP-CHAN-03 电商店铺代运营、SUP-CHAN-04 大客户直销、SUP-CHAN-05 渠道政策设计
+MKT 市场营销（5）：SUP-MKT-01 内容营销运营、SUP-MKT-02 搜索与信息流投放、SUP-MKT-03 活动与展会执行、SUP-MKT-04 市场调研与竞品分析、SUP-MKT-05 私域与会员增长
+CAPI 资金与投资（4）：SUP-CAPI-01 股权融资顾问、SUP-CAPI-02 政策补贴申报、SUP-CAPI-03 并购与重组顾问、SUP-CAPI-04 产业基金投资
+LEGL 法律与财税（6）：SUP-LEGL-01 合同起草与审查、SUP-LEGL-02 合规体系搭建、SUP-LEGL-03 知识产权申请、SUP-LEGL-04 代理记账与报税、SUP-LEGL-05 税务筹划、SUP-LEGL-06 工商注册与资质代办
+HRES 人力资源（5）：SUP-HRES-01 中高端人才寻访、SUP-HRES-02 批量招聘与派遣、SUP-HRES-03 薪酬绩效设计、SUP-HRES-04 企业内训交付、SUP-HRES-05 人力资源外包
+DAIA 数据与 AI（6）：SUP-DAIA-01 数据治理与主数据、SUP-DAIA-02 经营看板开发、SUP-DAIA-03 算法模型训练、SUP-DAIA-04 大模型应用搭建、SUP-DAIA-05 数据标注与语料加工、SUP-DAIA-06 数据安全评估
+SPAC 场地与设备（5）：SUP-SPAC-01 会议场地租赁、SUP-SPAC-02 会展搭建与舞美、SUP-SPAC-03 办公空间装修、SUP-SPAC-04 设备租赁与维保、SUP-SPAC-05 园区物业与安保
+LOGI 物流与供应链（4）：SUP-LOGI-01 城市配送、SUP-LOGI-02 仓储与库存管理、SUP-LOGI-03 干线运输、SUP-LOGI-04 采购寻源
+BRND 品牌与文化传媒（5）：SUP-BRND-01 品牌定位与命名、SUP-BRND-02 视觉识别设计、SUP-BRND-03 宣传片与短视频、SUP-BRND-04 公关传播、SUP-BRND-05 展厅视觉营造
+EDU 教育培训（5）：SUP-EDU-01 职业技能培训、SUP-EDU-02 定制课程开发、SUP-EDU-03 认证考试辅导、SUP-EDU-04 研学与参访组织、SUP-EDU-05 在线学习平台
+GLBL 跨境与外贸（5）：SUP-GLBL-01 海外市场准入、SUP-GLBL-02 报关与单证、SUP-GLBL-03 跨境物流与海外仓、SUP-GLBL-04 海外渠道运营、SUP-GLBL-05 跨境结算与汇率避险
+
+== AC3 核对清单 B：需求类型 → 能力编码（57 个类型 / 引用 50 个不同编码）==
+DM-CUST 找客户（6）：DEM-LEAD 客户线索获取→SUP-MKT-02、DEM-PROMO 市场推广与获客→SUP-MKT-01、DEM-CHANNEL 渠道拓展与分销→SUP-CHAN-02、DEM-PRIVATE 私域会员运营→SUP-MKT-05、DEM-BRAND 品牌与视觉设计→SUP-BRND-02、DEM-REFERRAL 转介绍与异业引流→SUP-MKT-05
+DM-SUP 找供应商（6）：DEM-SUPPLY 采购寻源→SUP-LOGI-04、DEM-BATCH 批量生产代工→SUP-MFG-06、DEM-SAMPLE 打样与试制→SUP-MFG-05、DEM-PARTS 结构件加工→SUP-MFG-03、DEM-ELEC 电子组装与测试→SUP-MFG-04、DEM-LOGI 仓配与运输→SUP-LOGI-02
+DM-TECH 找技术方案（7）：DEM-SOFT 软件定制开发→SUP-TECH-01、DEM-APP 移动应用开发→SUP-TECH-02、DEM-DATA 数据分析与报表→SUP-DAIA-02、DEM-AI 智能应用落地→SUP-DAIA-04、DEM-OPS 系统运维与托管→SUP-TECH-04、DEM-INTEG 系统集成与接口→SUP-TECH-03、DEM-ARCH 技术架构咨询→SUP-TECH-06
+DM-FUND 找资金（5）：DEM-FUND 融资与资本对接→SUP-CAPI-01、DEM-SUBSIDY 政策补贴申报→SUP-CAPI-02、DEM-MA 并购与重组→SUP-CAPI-03、DEM-EQUITY 产业基金投资→SUP-CAPI-04、DEM-TAX 财税核算与筹划→SUP-LEGL-05
+DM-TAL 找人才（5）：DEM-HIRE 招聘与人才配置→SUP-HRES-01、DEM-BATCH-HIRE 批量招聘与派遣→SUP-HRES-02、DEM-COMP 薪酬绩效设计→SUP-HRES-03、DEM-TRAIN 培训与咨询→SUP-HRES-04、DEM-OUTSRC 人力资源外包→SUP-HRES-05
+DM-PART 找合作伙伴（6）：DEM-REGION-CHAN 区域经销合作→SUP-CHAN-01、DEM-IND-CHAN 行业渠道代理→SUP-CHAN-02、DEM-ECO-OP 电商代运营合作→SUP-CHAN-03、DEM-PR-OP 公关传播合作→SUP-BRND-04、DEM-CHAN-POLICY 渠道政策设计→SUP-CHAN-05、DEM-FUND-COOP 产业基金合作→SUP-CAPI-04
+DM-SPACE 找场地（5）：DEM-SPACE 场地租赁与会务→SUP-SPAC-01、DEM-EXPO 会展搭建与舞美→SUP-SPAC-02、DEM-OFFICE 办公空间装修→SUP-SPAC-03、DEM-EQUIP 设备租赁与维保→SUP-SPAC-04、DEM-PROP 园区物业与安保→SUP-SPAC-05
+DM-PRO 找专业服务（6）：DEM-LEGAL 合同与合规审查→SUP-LEGL-01、DEM-COMPLY 合规体系搭建→SUP-LEGL-02、DEM-IP 知识产权与资质→SUP-LEGL-03、DEM-BOOK 代理记账与报税→SUP-LEGL-04、DEM-AUDIT 数据安全评估→SUP-DAIA-06、DEM-CONSULT 管理咨询与内训→SUP-HRES-04
+DM-MKT 找市场与渠道（6）：DEM-EVENT 活动策划与执行→SUP-MKT-03、DEM-AD 搜索与信息流投放→SUP-MKT-02、DEM-CONTENT 内容营销运营→SUP-MKT-01、DEM-RSRCH 市场调研与洞察→SUP-MKT-04、DEM-ECOM-OP 电商店铺代运营→SUP-CHAN-03、DEM-KA 大客户直销→SUP-CHAN-04
+DM-CROSS 找出海与跨境（5）：DEM-CROSS 跨境出海与报关→SUP-GLBL-02、DEM-ACCESS 海外市场准入→SUP-GLBL-01、DEM-XLOGI 跨境物流与海外仓→SUP-GLBL-03、DEM-XCHAN 海外渠道运营→SUP-GLBL-04、DEM-FX 跨境结算与汇率避险→SUP-GLBL-05
+
+== AC 核对 ==
+AC1 分组数            : 10 (要求 >= 8)
+AC1 类型总数          : 57 (要求 >= 40)
+AC1 每组类型数        : DM-CUST=6, DM-SUP=6, DM-TECH=7, DM-FUND=5, DM-TAL=5, DM-PART=6, DM-SPACE=5, DM-PRO=6, DM-MKT=6, DM-CROSS=5
+AC2 含样例类型数      : 57 / 57
+AC3 能力编码存在数    : 57 / 57
+S1-DD-019 能力编码量  : 72
+
+== 校验错误 0 项 ==
+RESULT: PASS
